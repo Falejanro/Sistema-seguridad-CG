@@ -1,0 +1,2260 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seguridad Ciudadana CG</title>
+    <!-- Agregar el enlace al favicon personalizado -->
+    <link rel="icon" type="image/png" href="https://i.postimg.cc/WbKKyCLp/logocg-Photoroom.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /*
+         * Hoja de estilos principal para la vista del Operario.
+         * - Variables CSS para tema claro y oscuro.
+         * - Layout con barra lateral fija y contenido principal fluido.
+         * - Tablas de reportes y estados visuales.
+         * Nota: Solo se añaden comentarios; no se modifica el comportamiento visual.
+         */
+        :root {
+            /* Variables para modo claro */
+            --background-color: #f0f4f8;
+            --text-color: #333;
+            --sidebar-bg: #1a2a44;
+            --sidebar-text: #fff;
+            --table-bg: #fff;
+            --table-border: #b0c4de;
+            --table-header-bg: #d1e7ff;
+            --table-text: #333;
+            --button-bg: #2ecc71;
+            --button-hover-bg: #27ae60;
+            --mensaje-exito-bg: #e0f7fa;
+            --mensaje-exito-text: #00796b;
+            --mensaje-error-bg: #ffebee;
+            --mensaje-error-text: #c62828;
+            --logout-button-bg: #e74c3c;
+            --logout-button-hover: #c0392b;
+            --theme-button-bg: #3498db;
+            --theme-button-hover: #2980b9;
+            --select-border: #ccc;
+            --input-bg: #fff;
+            --input-border: #ccc;
+            --unidad-item-bg: #fff;
+            --unidad-item-border: #ccc;
+        }
+
+    /* Paleta para modo oscuro (se activa con .dark-mode en <body>) */
+    body.dark-mode {
+            --background-color: #1e2a38;
+            --text-color: #e0e0e0;
+            --sidebar-bg: #0f172a;
+            --sidebar-text: #d1d5db;
+            --table-bg: #2d3748;
+            --table-border: #4b5563;
+            --table-header-bg: #3b82f6;
+            --table-text: #e0e0e0;
+            --button-bg: #34d399;
+            --button-hover-bg: #2bb881;
+            --mensaje-exito-bg: #2d6a4f;
+            --mensaje-exito-text: #a3e635;
+            --mensaje-error-bg: #7f1d1d;
+            --mensaje-error-text: #f87171;
+            --logout-button-bg: #ef4444;
+            --logout-button-hover: #dc2626;
+            --theme-button-bg: #60a5fa;
+            --theme-button-hover: #3b82f6;
+            --select-border: #6b7280;
+            --input-bg: #374151;
+            --input-border: #6b7280;
+            --unidad-item-bg: #2d3748;
+            --unidad-item-border: #4b5563;
+        }
+
+    /* Reset y box-sizing para consistencia */
+    * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--background-color);
+            color: var(--text-color);
+            min-height: 100vh;
+            display: flex;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+    /* Barra lateral fija para navegación y tarjeta de operario */
+    .sidebar {
+            width: 250px;
+            background: var(--sidebar-bg);
+            color: var(--sidebar-text);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100vh;
+            position: fixed;
+            top: 0;
+            left: 0;
+        }
+
+        .sidebar .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .sidebar .logo h3 {
+            color: var(--sidebar-text);
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .sidebar .logo img {
+            width: 80px;
+        }
+
+        .sidebar nav ul {
+            list-style: none;
+        }
+
+        .sidebar nav ul li {
+            margin: 20px 0;
+        }
+
+        .sidebar nav ul li a {
+            color: var(--sidebar-text);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .sidebar nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .sidebar nav ul li a i {
+            font-size: 18px;
+        }
+
+        .sidebar .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--theme-button-bg);
+            color: #fff;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.3s ease;
+            margin: 20px 0;
+        }
+
+        .sidebar .theme-toggle:hover {
+            background: var(--theme-button-hover);
+        }
+
+        .sidebar .theme-toggle i {
+            font-size: 18px;
+        }
+
+        .sidebar .theme-toggle span {
+            white-space: nowrap;
+        }
+
+        .sidebar .logout {
+            margin-top: auto;
+        }
+
+        .sidebar .logout button {
+            background: var(--logout-button-bg);
+            color: #fff;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.3s ease;
+        }
+
+        .sidebar .logout button:hover {
+            background: var(--logout-button-hover);
+        }
+
+        .main-content {
+            margin-left: 250px;
+            padding: 30px;
+            flex: 1;
+        }
+
+        header {
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        header button#iniciarSistemaBtn {
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            background: var(--button-bg);
+            color: #fff;
+            transition: background 0.3s ease;
+        }
+
+        header button#iniciarSistemaBtn:hover {
+            background: var(--button-hover-bg);
+        }
+
+        section {
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        h2 {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        h3 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-top: 20px;
+            margin-bottom: 15px;
+            color: var(--text-color);
+        }
+
+        .mensaje {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .mensaje.exito {
+            background: var(--mensaje-exito-bg);
+            color: var(--mensaje-exito-text);
+        }
+
+        .mensaje.error {
+            background: var(--mensaje-error-bg);
+            color: var(--mensaje-error-text);
+        }
+
+    /* Tabla base reutilizada en Pendientes, En Proceso y Atendidos */
+    .tabla-reportes {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: var(--table-bg);
+            border: 1px solid var(--table-border);
+        }
+
+        .tabla-reportes th,
+        .tabla-reportes td {
+            padding: 10px;
+            text-align: left;
+            border: 1px solid var(--table-border);
+        }
+
+        .tabla-reportes th {
+            background: var(--table-header-bg);
+            color: var(--table-text);
+            font-weight: 600;
+        }
+
+        .tabla-reportes td {
+            color: var(--table-text);
+        }
+
+        .acciones {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 10px;
+        }
+
+        select {
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid var(--select-border);
+            font-size: 14px;
+            width: 200px;
+            background: var(--input-bg);
+            color: var(--text-color);
+        }
+
+        .boton-atendido {
+            border: none;
+            padding: 8px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            background: var(--button-bg);
+            color: #fff;
+            transition: background 0.3s ease;
+            width: 200px;
+        }
+
+        .boton-atendido:hover {
+            background: var(--button-hover-bg);
+        }
+
+        .acciones input[type="text"] {
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid var(--input-border);
+            font-size: 14px;
+            width: 200px;
+            background: var(--input-bg);
+            color: var(--text-color);
+        }
+
+        .acciones textarea {
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid var(--input-border);
+            font-size: 14px;
+            width: 200px;
+            height: 60px;
+            background: var(--input-bg);
+            color: var(--text-color);
+            resize: vertical;
+        }
+
+        .toggle-unidad-policia {
+            position: relative;
+            display: inline-block;
+            width: 40px;
+            height: 20px;
+        }
+
+        .toggle-unidad-policia input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-unidad-policia .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: 0.4s;
+            border-radius: 20px;
+        }
+
+        .toggle-unidad-policia .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 2px;
+            bottom: 2px;
+            background-color: white;
+            transition: 0.4s;
+            border-radius: 50%;
+        }
+
+        .toggle-unidad-policia input:checked+.slider {
+            background-color: #3498db;
+        }
+
+        .toggle-unidad-policia input:checked+.slider:before {
+            transform: translateX(20px);
+        }
+
+        .acciones label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 14px;
+            color: var(--text-color);
+        }
+
+        .lista-unidades {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .unidad-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--unidad-item-bg);
+            padding: 10px;
+            border: 1px solid var(--unidad-item-border);
+            border-radius: 5px;
+            color: var(--text-color);
+        }
+
+        .tabla-reportes tbody tr {
+            cursor: pointer;
+        }
+
+        .filtro-reportes {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .filtro-reportes input[type="text"] {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid var(--input-border);
+            font-size: 14px;
+            width: 250px;
+            background: var(--input-bg);
+            color: var(--text-color);
+        }
+
+        .filtro-reportes button {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            background: var(--button-bg);
+            color: #fff;
+            transition: background 0.3s ease;
+        }
+
+        .filtro-reportes button:hover {
+            background: var(--button-hover-bg);
+        }
+
+        .filtro-unidades {
+            margin-bottom: 20px;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .filtro-unidades input[type="text"] {
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid var(--input-border);
+            font-size: 14px;
+            width: 250px;
+            background: var(--input-bg);
+            color: var(--text-color);
+        }
+
+        .filtro-unidades button {
+            padding: 8px 15px;
+            border-radius: 5px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            background: var(--button-bg);
+            color: #fff;
+            transition: background 0.3s ease;
+        }
+
+        .filtro-unidades button:hover {
+            background: var(--button-hover-bg);
+        }
+
+    /* Estilos de resaltado temporal para nuevas denuncias */
+    .nuevo-reporte {
+            animation: parpadeo-fondo 1s infinite;
+            position: relative;
+        }
+
+        .luz-parpadeante {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background-color: red;
+            border-radius: 50%;
+            animation: parpadeo-luz 1s infinite;
+            position: absolute;
+            top: 5px;
+            left: 5px;
+            z-index: 1;
+        }
+
+        @keyframes parpadeo-fondo {
+            0% {
+                background-color: rgba(255, 0, 0, 0.3);
+            }
+
+            50% {
+                background-color: transparent;
+            }
+
+            100% {
+                background-color: rgba(255, 0, 0, 0.3);
+            }
+        }
+
+        @keyframes parpadeo-luz {
+            0% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0;
+            }
+
+            100% {
+                opacity: 1;
+            }
+        }
+
+          /* Ajustes de distribución para pantallas medianas. La lógica está orientada a escritorio,
+              pero estos estilos mantienen legibilidad cuando se reduce el ancho. */
+          @media (max-width: 768px) {
+            .sidebar {
+                width: 60px;
+                padding: 10px;
+            }
+
+            .sidebar .logo h3 {
+                display: none;
+            }
+
+            .sidebar .logo img {
+                width: 40px;
+            }
+
+            .sidebar nav ul li a span {
+                display: none;
+            }
+
+            .sidebar .theme-toggle span {
+                display: none;
+            }
+
+            .sidebar .logout button span {
+                display: none;
+            }
+
+            .sidebar .logout button {
+                font-size: 12px;
+                padding: 8px;
+            }
+
+            .main-content {
+                margin-left: 60px;
+                padding: 15px;
+            }
+
+            header h1 {
+                font-size: 20px;
+            }
+
+            h2 {
+                font-size: 18px;
+            }
+
+            .tabla-reportes {
+                font-size: 12px;
+            }
+
+            .tabla-reportes th,
+            .tabla-reportes td {
+                padding: 8px;
+            }
+
+            .filtro-reportes input[type="text"] {
+                width: 150px;
+            }
+
+            .filtro-unidades input[type="text"] {
+                width: 150px;
+            }
+        }
+
+    /* Ajustes mínimos para pantallas pequeñas (opcional). */
+    @media (max-width: 480px) {
+            .sidebar {
+                width: 50px;
+                padding: 5px;
+            }
+
+            .main-content {
+                margin-left: 50px;
+                padding: 10px;
+            }
+
+            header h1 {
+                font-size: 18px;
+            }
+
+            h2 {
+                font-size: 16px;
+            }
+
+            .tabla-reportes {
+                font-size: 10px;
+            }
+
+            .tabla-reportes th,
+            .tabla-reportes td {
+                padding: 6px;
+            }
+
+            .filtro-reportes input[type="text"] {
+                width: 120px;
+            }
+
+            .filtro-reportes button {
+                padding: 6px 10px;
+                font-size: 12px;
+            }
+
+            .filtro-unidades input[type="text"] {
+                width: 120px;
+            }
+
+            .filtro-unidades button {
+                padding: 6px 10px;
+                font-size: 12px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Barra lateral: navegación principal y tarjeta de información del operario -->
+    <div class="sidebar">
+        <div>
+            <div class="logo">
+                <h3>Seguridad Ciudadana CG</h3>
+                <img src="https://i.postimg.cc/WbKKyCLp/logocg-Photoroom.png" alt="Seguridad Ciudadana CG">
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" onclick="cargarSeccion('reportesPendientes')"><i class="fas fa-home"></i>
+                            <span>Reportes Pendientes</span></a></li>
+                    <li><a href="#" onclick="cargarSeccion('reportesAtendidos')"><i class="fas fa-history"></i>
+                            <span>Reportes Atendidos</span></a></li>
+                    <li><a href="#" onclick="cargarSeccion('unidadesDisponibles')"><i class="fas fa-users"></i>
+                            <span>Unidades Disponibles</span></a></li>
+                </ul>
+            </nav>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-moon"></i>
+                <span>Modo Oscuro</span>
+            </button>
+        </div>
+
+        <!-- Información del operario -->
+        <div class="operario-card" style="
+             background: rgba(255,255,255,0.07);
+             border-radius: 10px;
+             padding: 18px 10px 12px 10px;
+             margin: 25px 0 10px 0;
+             text-align: center;
+             box-shadow: 0 2px 8px rgba(0,0,0,0.07);">
+            <div style="margin-bottom: 8px;">
+                <i class="fas fa-user-shield" style="font-size: 28px; color: #a3e635;"></i>
+            </div>
+            <div style="font-size: 15px; color: #fff; font-weight: 600;">
+                <span id="usuario-operario">Cargando...</span>
+            </div>
+            <!--
+            <div style="font-size: 13px; color: #d1d5db; margin-top: 2px;">
+                Sesiones: <span id="sesiones-operario">-</span>
+            </div>
+            -->
+        </div>
+
+        <div class="logout">
+            <button onclick="cerrarSesion()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Cerrar Sesión</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Contenido principal: encabezado + secciones (pendientes, atendidos, unidades) -->
+    <div class="main-content">
+        <header>
+            <!-- Título general de la consola del operario -->
+            <h1>Gestión de Reportes</h1>
+            <button id="iniciarSistemaBtn" onclick="iniciarSistema()">Iniciar Sistema</button>
+            <p id="mensajeAudio" class="mensaje error"></p>
+        </header>
+        <!-- Elemento de audio para la sirena -->
+        <audio id="sirenaAudio" preload="auto">
+            <source src="sirena.mp3" type="audio/mp3">
+            Your browser does not support the audio element.
+        </audio>
+
+        <!-- Sección de Reportes Pendientes: bandeja principal de entrada -->
+        <section id="reportesPendientes" class="active">
+            <h2>Reportes Pendientes</h2>
+            <table id="tablaReportesPendientes" class="tabla-reportes">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Tipo</th>
+                        <th>Ubicación</th>
+                        <th>Nombre</th>
+                        <th>Teléfono</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpoTablaPendientes">
+                    <!-- Los reportes pendientes se cargarán dinámicamente aquí -->
+                </tbody>
+            </table>
+
+            <h3>Reportes En Proceso</h3>
+            <table id="tablaReportesEnProceso" class="tabla-reportes">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Tipo</th>
+                        <th>Ubicación</th>
+                        <th>Nombre</th>
+                        <th>Teléfono</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpoTablaEnProceso">
+                    <!-- Los reportes en proceso se cargarán dinámicamente aquí -->
+                </tbody>
+            </table>
+
+            <div id="mensajePendientes" class="mensaje"></div>
+        </section>
+
+    <!-- Sección de Reportes Atendidos: histórico consultivo -->
+        <section id="reportesAtendidos">
+            <h2>Reportes Atendidos</h2>
+            <div class="filtro-reportes">
+                <input type="text" id="filtroInput" placeholder="Filtrar por cualquier campo..."
+                    onkeyup="filtrarReportesAtendidos()">
+                <button onclick="filtrarReportesAtendidos()">Filtrar</button>
+            </div>
+            <table id="tablaReportesAtendidos" class="tabla-reportes">
+                <thead>
+                    <tr>
+                        <th>Fecha</th>
+                        <th>Hora</th>
+                        <th>Tipo</th>
+                        <th>Ubicación</th>
+                        <th>Nombre</th>
+                        <th>Teléfono</th>
+                        <th>Unidad Asignada</th>
+                        <th>Atendido Por</th>
+                        <th>Unidad con policia</th>
+                        <th>Conductor</th>
+                        <th>Comentarios</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpoTablaAtendidos">
+                    <!-- Los reportes atendidos se cargarán dinámicamente aquí -->
+                </tbody>
+            </table>
+            <div id="mensajeAtendidos" class="mensaje"></div>
+        </section>
+
+    <!-- Sección de Unidades Disponibles: referencia de estado de flota -->
+        <section id="unidadesDisponibles">
+            <h2>Unidades Disponibles</h2>
+            <div class="filtro-unidades">
+                <input type="text" id="filtroUnidadesInput" placeholder="Filtrar por nombre, ID o estado..."
+                    onkeyup="filtrarUnidades()">
+                <button onclick="filtrarUnidades()">Filtrar</button>
+            </div>
+
+
+            <div id="listaUnidades" class="lista-unidades">
+                <!-- Las unidades se cargarán dinámicamente aquí -->
+            </div>
+            <div id="mensajeUnidades" class="mensaje"></div>
+        </section>
+
+    <!-- Modal de confirmación para cerrar sesión: evita cierres accidentales -->
+        <div id="confirmLogoutModal" class="login-modal"
+            style="display:none; position:fixed; z-index:9999; left:0; top:0; right:0; bottom:0; background:rgba(0,0,0,0.5); align-items:center; justify-content:center;">
+            <div class="login-modal-content"
+                style="background:#111827; padding:30px 40px; border-radius:12px; box-shadow:0 0 25px rgba(0,255,255,0.4); display:flex; flex-direction:column; align-items:center;">
+                <h2 style="color:#fff; font-size:22px; font-weight:700; margin-bottom:10px;">Cerrar Sesión</h2>
+                <p style="color:#fff; font-size:16px; font-weight:500;">¿Estás seguro que quieres cerrar sesión?</p>
+                <div style="margin-top:25px; display:flex; gap:15px;">
+                    <button id="confirmLogoutBtn"
+                        style="background:#e74c3c; color:#fff; border:none; padding:10px 22px; border-radius:7px; font-weight:bold; font-size:15px; cursor:pointer;">Sí,
+                        cerrar sesión</button>
+                    <button id="cancelLogoutBtn"
+                        style="background:#3498db; color:#fff; border:none; padding:10px 22px; border-radius:7px; font-weight:bold; font-size:15px; cursor:pointer;">Cancelar</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    </div>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+    <script>
+        // ---------------------------------------------
+        // Configuración e inicialización de Firebase
+        // ---------------------------------------------
+        const firebaseConfig = {
+            apiKey: "AIzaSyDe9s28ijKcxvZVat9LHRFphOwrgXJ6oF4",
+            authDomain: "seguridad-ciudadana-cg.firebaseapp.com",
+            databaseURL: "https://seguridad-ciudadana-cg-default-rtdb.firebaseio.com",
+            projectId: "seguridad-ciudadana-cg",
+            storageBucket: "seguridad-ciudadana-cg.firebasestorage.app",
+            messagingSenderId: "1064543544376",
+            appId: "1:1064543544376:web:4c15229918819cda9d72cd",
+            measurementId: "G-4Y1SJ4ZVXP"
+        };
+
+        // Inicializar Firebase
+        try {
+            firebase.initializeApp(firebaseConfig);
+            console.log("Firebase inicializado correctamente");
+        } catch (error) {
+            console.error("Error al inicializar Firebase:", error);
+            alert("No se pudo conectar con la base de datos. Por favor, intenta de nuevo más tarde.");
+        }
+
+    /**
+     * Listener de autenticación.
+     * - Al autenticar, obtiene datos del operario para mostrar su nombre.
+     * - No redirige si existe sesión; la redirección se gestiona más abajo.
+     */
+    firebase.auth().onAuthStateChanged(async function (user) {
+            if (user) {
+                const snap = await firebase.database().ref("operarios/" + user.uid).once("value");
+                const data = snap.val();
+                // Muestra el nombre real del operario (ajusta el campo si usas otro)
+                document.getElementById("usuario-operario").textContent = data && data.nombre ? data.nombre : (data && data.usuario ? data.usuario : user.email);
+                document.getElementById("sesiones-operario").textContent = data && data.sesiones ? data.sesiones : "1";
+
+                // Incrementar contador de sesiones una sola vez por pestaña
+                try {
+                    const clave = 'sesionContada_' + user.uid;
+                    if (!sessionStorage.getItem(clave)) {
+                        await database.ref('operarios/' + user.uid).transaction(op => {
+                            if (!op) op = {};
+                            op.sesiones = (op.sesiones || 0) + 1;
+                            return op;
+                        });
+                        sessionStorage.setItem(clave, '1');
+                        // Refrescar contador visual si es posible
+                        const s2 = await database.ref('operarios/' + user.uid).once('value');
+                        const d2 = s2.val();
+                        if (d2 && typeof d2.sesiones === 'number') {
+                            document.getElementById('sesiones-operario').textContent = String(d2.sesiones);
+                        }
+                    }
+                } catch (e) { console.warn('No se pudo actualizar sesiones:', e); }
+            }
+        });
+
+        const database = firebase.database();
+        const auth = firebase.auth();
+
+    // Estado en memoria
+    let unidadesDisponibles = [];
+        const unidadesIniciales = [
+            { id: 'OD-1462', nombre: 'Camioneta OD-1462', estado: 'Operativa' },
+            { id: 'OD-1472', nombre: 'Camioneta OD-1472', estado: 'Operativa' },
+            { id: 'EU-3423', nombre: 'Motos EU-3423', estado: 'Operativa' },
+            { id: 'EU-3435', nombre: 'Motos EU-3435', estado: 'Operativa' },
+            { id: 'EU-3436', nombre: 'Motos EU-3436', estado: 'Operativa' }
+        ];
+        let initialTimestamp = Date.now();
+        let reportesPendientesMap = new Map();
+        let unidadesAsignadasEnProceso = new Set();
+        let audioDesbloqueado = false;
+
+    // Mostrar mensaje inicial para la sirena (se requiere interacción del usuario para permitir audio en navegadores modernos)
+        document.addEventListener('DOMContentLoaded', () => {
+            const mensajeAudio = document.getElementById('mensajeAudio');
+            if (mensajeAudio) {
+                mensajeAudio.textContent = "Por favor, haz clic en 'Iniciar Sistema' para habilitar la sirena.";
+                mensajeAudio.classList.add('error');
+            }
+        });
+
+    /**
+     * Inicializa la colección 'unidades' en Realtime Database si está vacía.
+     * Solo crea un set mínimo de unidades operativas por defecto.
+     */
+        async function inicializarUnidades() {
+            try {
+                const snapshot = await database.ref('unidades').once('value');
+                if (!snapshot.exists()) {
+                    console.log("No hay unidades en Firebase. Inicializando unidades...");
+                    const updates = {};
+                    unidadesIniciales.forEach(unidad => {
+                        updates[unidad.id] = { nombre: unidad.nombre, estado: unidad.estado };
+                    });
+                    await database.ref('unidades').update(updates);
+                    console.log("Unidades inicializadas en Firebase:", unidadesIniciales);
+                } else {
+                    console.log("Las unidades ya existen en Firebase, no se requiere inicialización.");
+                }
+            } catch (error) {
+                console.error("Error al inicializar unidades:", error);
+            }
+        }
+
+    /** Convierte fecha DD/MM/YYYY a YYYY-MM-DD (para ordenar/normalizar). */
+        function convertirFecha(fecha) {
+            if (!fecha) return 'No disponible';
+            const partes = fecha.split('/');
+            if (partes.length !== 3) return fecha;
+            return `${partes[2]}-${partes[1].padStart(2, '0')}-${partes[0].padStart(2, '0')}`;
+        }
+
+    /** Convierte hora "HH:MM a.m./p.m." a formato 24h "HH:MM". */
+        function convertirHora(hora) {
+            if (!hora) return 'No disponible';
+            const partes = hora.match(/(\d{1,2}):(\d{2})\s*(a\.m\.|p\.m\.)/i);
+            if (!partes) return hora;
+            let horas = parseInt(partes[1], 10);
+            const minutos = partes[2];
+            const periodo = partes[3].toLowerCase();
+            if (periodo === 'p.m.' && horas !== 12) horas += 12;
+            else if (periodo === 'a.m.' && horas === 12) horas = 0;
+            return `${horas.toString().padStart(2, '0')}:${minutos}`;
+        }
+
+    /** Obtiene timestamp numérico de un reporte priorizando 'fechaCreado'. */
+        function getReporteTimestamp(reporte) {
+            if (reporte.fechaCreado) {
+                const timestamp = new Date(reporte.fechaCreado).getTime();
+                if (!isNaN(timestamp)) return timestamp;
+            }
+            return Date.now();
+        }
+
+    /** Obtiene el nombre/usuario del operario por UID desde /operarios. */
+        async function obtenerNombreOperario(uid) {
+            if (!uid) return 'Desconocido';
+            try {
+                const snapshot = await database.ref(`operarios/${uid}`).once('value');
+                const operario = snapshot.val();
+                return operario && operario.usuario ? operario.usuario : 'Desconocido';
+            } catch (error) {
+                console.error(`Error al obtener nombre del operario ${uid}:`, error);
+                return 'Desconocido';
+            }
+        }
+
+    /**
+     * Carga inicial de unidades y suscripción a cambios en tiempo real.
+     * Mantiene 'unidadesDisponibles' sincronizado y refresca vistas dependientes.
+     */
+        async function cargarUnidadesDesdeFirebase() {
+            try {
+                const ref = database.ref('unidades');
+                // Carga inicial
+                const snapshot = await ref.once('value');
+                unidadesDisponibles = [];
+                snapshot.forEach(childSnapshot => {
+                    const unidad = childSnapshot.val();
+                    // Incluir solo unidades que no estén inhabilitadas
+                    if (unidad.estado !== 'No Operativa') {
+                        unidadesDisponibles.push({
+                            id: childSnapshot.key,
+                            nombre: unidad.nombre,
+                            estado: unidad.estado
+                        });
+                    }
+                });
+                console.log("Unidades cargadas desde Firebase (Operario):", unidadesDisponibles);
+                cargarUnidadesDisponibles();
+
+                // Listener para cambios en tiempo real
+                ref.on('child_changed', (snapshot) => {
+                    const unidadActualizada = snapshot.val();
+                    const unidadId = snapshot.key;
+                    const index = unidadesDisponibles.findIndex(u => u.id === unidadId);
+                    if (unidadActualizada.estado !== 'No Operativa') {
+                        if (index !== -1) {
+                            // Actualizar la unidad existente
+                            unidadesDisponibles[index] = {
+                                id: unidadId,
+                                nombre: unidadActualizada.nombre,
+                                estado: unidadActualizada.estado
+                            };
+                        } else {
+                            // Si no existe y no está inhabilitada, agregarla
+                            unidadesDisponibles.push({
+                                id: unidadId,
+                                nombre: unidadActualizada.nombre,
+                                estado: unidadActualizada.estado
+                            });
+                        }
+                    } else if (index !== -1) {
+                        // Si se inhabilita, removerla
+                        unidadesDisponibles.splice(index, 1);
+                    }
+                    console.log("Unidad actualizada en tiempo real (Operario):", unidadesDisponibles);
+                    cargarUnidadesDisponibles();
+                    // Actualizar las tablas de reportes para reflejar los cambios
+                    cargarReportesPendientes();
+                });
+
+                // Listener para unidades eliminadas
+                ref.on('child_removed', (snapshot) => {
+                    const unidadId = snapshot.key;
+                    unidadesDisponibles = unidadesDisponibles.filter(u => u.id !== unidadId);
+                    console.log("Unidad eliminada en tiempo real (Operario):", unidadesDisponibles);
+                    cargarUnidadesDisponibles();
+                    cargarReportesPendientes();
+                });
+
+                // Listener para nuevas unidades
+                ref.on('child_added', (snapshot) => {
+                    const unidadId = snapshot.key;
+                    const unidadNueva = snapshot.val();
+                    const existe = unidadesDisponibles.some(u => u.id === unidadId);
+                    if (!existe && unidadNueva.estado !== 'No Operativa') {
+                        // Agregar solo si no está inhabilitada
+                        unidadesDisponibles.push({
+                            id: unidadId,
+                            nombre: unidadNueva.nombre,
+                            estado: unidadNueva.estado
+                        });
+                        console.log("Nueva unidad agregada en tiempo real (Operario):", unidadesDisponibles);
+                        cargarUnidadesDisponibles();
+                        cargarReportesPendientes();
+                    }
+                });
+            } catch (error) {
+                console.error("Error al cargar unidades (Operario):", error);
+                const mensajeUnidades = document.getElementById('mensajeUnidades');
+                if (mensajeUnidades) {
+                    mensajeUnidades.textContent = "Error al cargar unidades: " + error.message;
+                    mensajeUnidades.classList.remove('exito');
+                    mensajeUnidades.classList.add('error');
+                }
+            }
+        }
+
+    /** Intenta desbloquear el audio de la sirena con una interacción del usuario. */
+        function desbloquearAudio() {
+            const sirenaAudio = document.getElementById('sirenaAudio');
+            if (sirenaAudio) {
+                sirenaAudio.play().then(() => {
+                    sirenaAudio.pause();
+                    sirenaAudio.currentTime = 0;
+                    audioDesbloqueado = true;
+                    console.log("Audio desbloqueado con éxito.");
+                    const mensajeAudio = document.getElementById('mensajeAudio');
+                    if (mensajeAudio) {
+                        mensajeAudio.textContent = "Sirena habilitada.";
+                        mensajeAudio.classList.remove('error');
+                        mensajeAudio.classList.add('exito');
+                    }
+                }).catch(error => {
+                    console.error("Error al desbloquear audio:", error);
+                    const mensajeAudio = document.getElementById('mensajeAudio');
+                    if (mensajeAudio) {
+                        mensajeAudio.textContent = "Error al desbloquear audio: " + error.message;
+                        mensajeAudio.classList.remove('exito');
+                        mensajeAudio.classList.add('error');
+                    }
+                });
+            }
+        }
+
+    /** Reproduce la sirena si el audio fue desbloqueado; maneja errores de reproducción. */
+        function reproducirSirena() {
+            const sirenaAudio = document.getElementById('sirenaAudio');
+            if (sirenaAudio && audioDesbloqueado) {
+                sirenaAudio.currentTime = 0;
+                sirenaAudio.play().catch(error => {
+                    console.error("Error al reproducir la sirena:", error);
+                    const mensajeAudio = document.getElementById('mensajeAudio');
+                    if (mensajeAudio) {
+                        mensajeAudio.textContent = "Error al reproducir la sirena: " + error.message;
+                        mensajeAudio.classList.remove('exito');
+                        mensajeAudio.classList.add('error');
+                    }
+                });
+            } else {
+                console.warn("Audio no desbloqueado o sirenaAudio no encontrado.");
+                const mensajeAudio = document.getElementById('mensajeAudio');
+                if (mensajeAudio) {
+                    mensajeAudio.textContent = audioDesbloqueado ? "Sirena no encontrada." : "Por favor, inicia el sistema para habilitar la sirena.";
+                    mensajeAudio.classList.remove('exito');
+                    mensajeAudio.classList.add('error');
+                }
+            }
+        }
+
+    /** Detiene la sirena (pausa y resetea la posición). */
+        function detenerSirena() {
+            const sirenaAudio = document.getElementById('sirenaAudio');
+            if (sirenaAudio && !sirenaAudio.paused) {
+                sirenaAudio.pause();
+                sirenaAudio.currentTime = 0;
+                console.log("Sirena detenida por interacción del usuario");
+            }
+        }
+
+    /**
+     * Aplica resaltado temporal (parpadeo) a la fila indicada para destacar nuevas denuncias.
+     * @param {HTMLTableRowElement} fila
+     */
+        function resaltarFila(fila) {
+            if (fila) {
+                console.log("Resaltando fila:", fila);
+                fila.classList.add('nuevo-reporte');
+                const luz = fila.querySelector('.luz-parpadeante');
+                if (luz) {
+                    console.log("Luz encontrada, mostrando:", luz);
+                    luz.style.display = 'inline-block';
+                } else {
+                    console.warn("No se encontró luz-parpadeante en la fila:", fila);
+                }
+                setTimeout(() => {
+                    console.log("Finalizando resaltado de la fila:", fila);
+                    fila.classList.remove('nuevo-reporte');
+                    if (luz) luz.style.display = 'none';
+                }, 5000);
+            } else {
+                console.error("Fila no encontrada para resaltar");
+            }
+        }
+
+    /**
+     * Genera el HTML de celdas para una fila de reporte según su estado.
+     * Incluye select de unidad, botón de acción y campos contextuales.
+     * Nota: Mantiene compatibilidad con la lógica existente.
+     */
+        function generarFilaHTML(reporte, claveUnica) {
+            const textoBoton = reporte.estado === 'pendiente' ? 'Marcar como En Proceso' : 'Marcar como Atendido';
+            const comentarioHTML = reporte.estado === 'en proceso' ? `
+        <div>
+            <textarea placeholder="Agregar comentario..." onblur="actualizarComentario('${reporte.id}', '${reporte.categoria}', this.value)">${reporte.comentario || ''}</textarea>
+        </div>
+    ` : '';
+
+            // Filtrar unidades disponibles para asignación: solo las 'Operativas' y no asignadas
+            const unidadesFiltradas = unidadesDisponibles.filter(unidad =>
+                unidad.estado === 'Operativa' && !unidadesAsignadasEnProceso.has(unidad.id)
+            );
+
+            // Determinar cómo mostrar los campos según el estado del reporte
+            const unidadAsignadaHTML = reporte.estado === 'pendiente' ? `
+        <div>
+            <select onchange="asignarUnidad('${reporte.id}', '${reporte.categoria}', this.value)">
+                <option value="">Asignar Unidad</option>
+                ${unidadesFiltradas
+                    .map(unidad => `<option value="${unidad.id}" ${reporte.unidadAsignada === unidad.id ? 'selected' : ''}>${unidad.nombre}</option>`)
+                    .join('')}
+            </select>
+        </div>
+    ` : `
+        <div>
+            <p>Unidad Asignada: ${unidadesDisponibles.find(u => u.id === reporte.unidadAsignada)?.nombre || 'No asignada'}</p>
+        </div>
+    `;
+
+            const nombreConductorHTML = reporte.estado === 'pendiente' ? `
+        <div>
+            <input type="text" placeholder="Nombre del conductor" value="${reporte.nombreConductor || ''}" onblur="actualizarNombreConductor('${reporte.id}', '${reporte.categoria}', this.value)">
+        </div>
+    ` : `
+        <div>
+            <p>Conductor: ${reporte.nombreConductor || 'No especificado'}</p>
+        </div>
+    `;
+
+            const unidadConPoliciaHTML = reporte.estado === 'pendiente' ? `
+        <div>
+            <label>
+                Unidad con Policía:
+                <span class="toggle-unidad-policia">
+                    <input type="checkbox" ${reporte.unidadConPolicia ? 'checked' : ''} onchange="actualizarUnidadConPolicia('${reporte.id}', '${reporte.categoria}', this.checked)">
+                    <span class="slider"></span>
+                </span>
+            </label>
+        </div>
+    ` : `
+        <div>
+            <p>Unidad con Policía: ${reporte.unidadConPolicia ? 'Sí' : 'No'}</p>
+        </div>
+    `;
+
+            return `
+        <td><span class="luz-parpadeante" style="display: none;"></span>${reporte.fecha || 'No disponible'}</td>
+        <td>${reporte.hora || 'No disponible'}</td>
+        <td>${reporte.tipo || 'No disponible'}</td>
+        <td>${reporte.ubicacion || 'No disponible'}</td>
+        <td>${reporte.nombre || 'Anónimo'}</td>
+        <td>${reporte.telefono || 'No disponible'}</td>
+        <td class="acciones">
+            ${unidadAsignadaHTML}
+            <div>
+                <button class="boton-atendido" onclick="atenderReporte('${reporte.id}', '${reporte.categoria}')">${textoBoton}</button>
+            </div>
+            ${nombreConductorHTML}
+            ${unidadConPoliciaHTML}
+            ${comentarioHTML}
+        </td>
+    `;
+        }
+
+    /**
+     * Inserta/actualiza una fila de reporte en la tabla correspondiente (pendiente / en proceso / atendido),
+     * controla sirena y resaltado, y mantiene el mapa 'reportesPendientesMap'.
+     */
+        function renderizarReporte(reporte, reporteId, categoria, playSirena = false) {
+            const cuerpoTablaPendientes = document.getElementById('cuerpoTablaPendientes');
+            const cuerpoTablaEnProceso = document.getElementById('cuerpoTablaEnProceso');
+            const mensajePendientes = document.getElementById('mensajePendientes');
+
+            if (!cuerpoTablaPendientes || !cuerpoTablaEnProceso || !mensajePendientes || !document.getElementById('sirenaAudio')) {
+                console.error("Elementos del DOM no encontrados: cuerpoTablaPendientes, cuerpoTablaEnProceso, mensajePendientes o sirenaAudio");
+                return;
+            }
+
+            const claveUnica = `${categoria}/${reporteId}`;
+            const fechaConvertida = convertirFecha(reporte.fecha);
+            const horaConvertida = convertirHora(reporte.hora);
+
+            if (!reporte.fechaCreado) {
+                reporte.fechaCreado = new Date().toISOString();
+                database.ref(`${categoria}/${reporteId}`).update({ fechaCreado: reporte.fechaCreado });
+            }
+
+            const reporteTimestamp = getReporteTimestamp(reporte);
+
+            const reporteData = {
+                id: reporteId,
+                categoria,
+                ...reporte,
+                estado: reporte.estado || 'pendiente',
+                fecha: fechaConvertida,
+                hora: horaConvertida,
+                unidadConPolicia: reporte.unidadConPolicia || false,
+                nombreConductor: reporte.nombreConductor || '',
+                comentario: reporte.comentario || '',
+                timestamp: reporteTimestamp
+            };
+
+            console.log(`Procesando reporte ${claveUnica}:`, reporteData);
+
+            // Actualizar unidades asignadas en proceso
+            if (reporteData.estado === 'en proceso' && reporteData.unidadAsignada) {
+                unidadesAsignadasEnProceso.add(reporteData.unidadAsignada);
+            } else if (reporteData.estado === 'atendido' || !reporteData.unidadAsignada) {
+                unidadesAsignadasEnProceso.delete(reporteData.unidadAsignada);
+            }
+
+            reportesPendientesMap.set(claveUnica, reporteData);
+
+            const fila = document.createElement('tr');
+            fila.setAttribute('data-clave', claveUnica);
+            fila.setAttribute('data-id', reporteId);
+            fila.innerHTML = generarFilaHTML(reporteData, claveUnica);
+            fila.onclick = detenerSirena;
+
+            const filaPendiente = cuerpoTablaPendientes.querySelector(`tr[data-clave="${claveUnica}"]`);
+            const filaEnProceso = cuerpoTablaEnProceso.querySelector(`tr[data-clave="${claveUnica}"]`);
+
+            if (reporteData.estado === 'pendiente') {
+                if (filaEnProceso) cuerpoTablaEnProceso.removeChild(filaEnProceso);
+                if (filaPendiente) cuerpoTablaPendientes.replaceChild(fila, filaPendiente);
+                else cuerpoTablaPendientes.insertBefore(fila, cuerpoTablaPendientes.firstChild);
+                if (playSirena) {
+                    resaltarFila(fila);
+                    reproducirSirena();
+                }
+                ordenarTabla(cuerpoTablaPendientes);
+            } else if (reporteData.estado === 'en proceso') {
+                if (filaPendiente) cuerpoTablaPendientes.removeChild(filaPendiente);
+                if (filaEnProceso) cuerpoTablaEnProceso.replaceChild(fila, filaEnProceso);
+                else cuerpoTablaEnProceso.insertBefore(fila, cuerpoTablaEnProceso.firstChild);
+                if (playSirena) {
+                    resaltarFila(fila);
+                    reproducirSirena();
+                }
+                ordenarTabla(cuerpoTablaEnProceso);
+            } else if (reporteData.estado === 'atendido') {
+                if (filaPendiente) cuerpoTablaPendientes.removeChild(filaPendiente);
+                if (filaEnProceso) cuerpoTablaEnProceso.removeChild(filaEnProceso);
+                reportesPendientesMap.delete(claveUnica);
+                ordenarTabla(cuerpoTablaPendientes);
+                ordenarTabla(cuerpoTablaEnProceso);
+            }
+
+            const pendientesCount = cuerpoTablaPendientes.children.length;
+            const enProcesoCount = cuerpoTablaEnProceso.children.length;
+            if (pendientesCount === 0 && enProcesoCount === 0) {
+                mensajePendientes.textContent = "No hay reportes pendientes ni en proceso.";
+                mensajePendientes.classList.remove('error', 'exito');
+            } else {
+                mensajePendientes.textContent = "";
+            }
+
+            // Actualizar todas las filas en la tabla de Reportes Pendientes para reflejar el cambio en unidades disponibles
+            if (reporteData.estado === 'en proceso' || reporteData.estado === 'atendido') {
+                Array.from(cuerpoTablaPendientes.children).forEach(fila => {
+                    const claveFila = fila.getAttribute('data-clave');
+                    const reporteFila = reportesPendientesMap.get(claveFila);
+                    if (reporteFila) {
+                        fila.innerHTML = generarFilaHTML(reporteFila, claveFila);
+                        fila.onclick = detenerSirena;
+                    }
+                });
+            }
+        }
+
+    /** Ordena filas por fechaCreado descendente reinyectando el DOM. */
+        function ordenarTabla(cuerpoTabla) {
+            const filas = Array.from(cuerpoTabla.getElementsByTagName('tr'));
+            filas.sort((a, b) => {
+                const claveA = a.getAttribute('data-clave');
+                const claveB = b.getAttribute('data-clave');
+                const reporteA = reportesPendientesMap.get(claveA);
+                const reporteB = reportesPendientesMap.get(claveB);
+                const timestampA = reporteA && reporteA.fechaCreado ? new Date(reporteA.fechaCreado).getTime() : 0;
+                const timestampB = reporteB && reporteB.fechaCreado ? new Date(reporteB.fechaCreado).getTime() : 0;
+                return timestampB - timestampA;
+            });
+            while (cuerpoTabla.firstChild) cuerpoTabla.removeChild(cuerpoTabla.firstChild);
+            filas.forEach(fila => cuerpoTabla.appendChild(fila));
+        }
+
+    /**
+     * Configura listeners en tiempo real para categorías definidas.
+     * child_added: alta de nuevos reportes (con sirena si corresponde)
+     * child_changed: actualizaciones de estado/campos
+     * child_removed: borrado y limpieza de referencias
+     */
+        function configurarListenersReportes() {
+            const categorias = ['Agresiones', 'Delitos', 'Ruidos'];
+            categorias.forEach(categoria => {
+                const ref = database.ref(categoria);
+                console.log(`Configurando listener en tiempo real para la categoría: ${categoria}`);
+                ref.once('value', snapshot => {
+                    const reportes = [];
+                    snapshot.forEach(childSnapshot => {
+                        const reporte = childSnapshot.val();
+                        const reporteId = childSnapshot.key;
+                        if (!reporte || !reporte.tipo || !reporte.ubicacion) {
+                            console.log(`Reporte ignorado (vacío o incompleto) en ${categoria}/${reporteId}:`, reporte);
+                            return;
+                        }
+                        if (reporte.estado === 'pendiente' || reporte.estado === 'en proceso' || !reporte.estado) {
+                            if (!reporte.fechaCreado) {
+                                reporte.fechaCreado = new Date().toISOString();
+                                database.ref(`${categoria}/${reporteId}`).update({ fechaCreado: reporte.fechaCreado });
+                            }
+                            reportes.push({ reporte, reporteId, categoria });
+
+                            // Inicializar unidadesAsignadasEnProceso
+                            if (reporte.estado === 'en proceso' && reporte.unidadAsignada) {
+                                unidadesAsignadasEnProceso.add(reporte.unidadAsignada);
+                            }
+                        }
+                    });
+                    reportes.sort((a, b) => {
+                        const timestampA = a.reporte.fechaCreado ? new Date(a.reporte.fechaCreado).getTime() : 0;
+                        const timestampB = b.reporte.fechaCreado ? new Date(b.reporte.fechaCreado).getTime() : 0;
+                        return timestampB - timestampA;
+                    });
+                    reportes.forEach(({ reporte, reporteId, categoria }) => renderizarReporte(reporte, reporteId, categoria, false));
+                    ordenarTabla(document.getElementById('cuerpoTablaPendientes'));
+                    ordenarTabla(document.getElementById('cuerpoTablaEnProceso'));
+                    initialTimestamp = Date.now();
+                    console.log("initialTimestamp actualizado:", initialTimestamp);
+                }, error => console.error(`Error al cargar reportes iniciales para ${categoria}:`, error));
+
+                ref.on('child_added', snapshot => {
+                    const reporte = snapshot.val();
+                    const reporteId = snapshot.key;
+                    if (!reporte || !reporte.tipo || !reporte.ubicacion) {
+                        console.log(`Reporte ignorado en ${categoria}/${reporteId}:`, reporte);
+                        return;
+                    }
+                    if (!reporte.fechaCreado) {
+                        reporte.fechaCreado = new Date().toISOString();
+                        database.ref(`${categoria}/${reporteId}`).update({ fechaCreado: reporte.fechaCreado });
+                    }
+                    const reporteTimestamp = getReporteTimestamp(reporte);
+                    const playSirena = reporteTimestamp > initialTimestamp;
+                    console.log(`Nuevo reporte en ${categoria}/${reporteId}. playSirena=${playSirena}, timestamp=${reporteTimestamp}, initial=${initialTimestamp}`);
+                    if (reporte.estado === 'pendiente' || reporte.estado === 'en proceso' || !reporte.estado) {
+                        renderizarReporte(reporte, reporteId, categoria, playSirena);
+                    }
+                }, error => console.error(`Error en child_added para ${categoria}:`, error));
+
+                ref.on('child_changed', snapshot => {
+                    const reporte = snapshot.val();
+                    const reporteId = snapshot.key;
+                    if (!reporte || !reporte.tipo || !reporte.ubicacion) {
+                        console.log(`Reporte ignorado en ${categoria}/${reporteId}:`, reporte);
+                        return;
+                    }
+                    renderizarReporte(reporte, reporteId, categoria, false);
+                }, error => console.error(`Error en child_changed para ${categoria}:`, error));
+
+                ref.on('child_removed', snapshot => {
+                    const reporteId = snapshot.key;
+                    const claveUnica = `${categoria}/${reporteId}`;
+                    const cuerpoTablaPendientes = document.getElementById('cuerpoTablaPendientes');
+                    const cuerpoTablaEnProceso = document.getElementById('cuerpoTablaEnProceso');
+                    const mensajePendientes = document.getElementById('mensajePendientes');
+                    if (reportesPendientesMap.has(claveUnica)) {
+                        const reporte = reportesPendientesMap.get(claveUnica);
+                        if (reporte.unidadAsignada) {
+                            unidadesAsignadasEnProceso.delete(reporte.unidadAsignada);
+                        }
+                        const filaPendiente = cuerpoTablaPendientes.querySelector(`tr[data-clave="${claveUnica}"]`);
+                        const filaEnProceso = cuerpoTablaEnProceso.querySelector(`tr[data-clave="${claveUnica}"]`);
+                        if (filaPendiente) cuerpoTablaPendientes.removeChild(filaPendiente);
+                        if (filaEnProceso) cuerpoTablaEnProceso.removeChild(filaEnProceso);
+                        reportesPendientesMap.delete(claveUnica);
+                        ordenarTabla(cuerpoTablaPendientes);
+                        ordenarTabla(cuerpoTablaEnProceso);
+
+                        // Actualizar filas de Reportes Pendientes
+                        Array.from(cuerpoTablaPendientes.children).forEach(fila => {
+                            const claveFila = fila.getAttribute('data-clave');
+                            const reporteFila = reportesPendientesMap.get(claveFila);
+                            if (reporteFila) {
+                                fila.innerHTML = generarFilaHTML(reporteFila, claveFila);
+                                fila.onclick = detenerSirena;
+                            }
+                        });
+                    }
+                    const pendientesCount = cuerpoTablaPendientes.children.length;
+                    const enProcesoCount = cuerpoTablaEnProceso.children.length;
+                    if (pendientesCount === 0 && enProcesoCount === 0) {
+                        mensajePendientes.textContent = "No hay reportes pendientes ni en proceso.";
+                        mensajePendientes.classList.remove('error', 'exito');
+                    }
+                }, error => console.error(`Error en child_removed para ${categoria}:`, error));
+            });
+        }
+
+    /** Reconstruye las tablas de Pendientes y En Proceso desde 'reportesPendientesMap'. */
+        function cargarReportesPendientes() {
+            const cuerpoTablaPendientes = document.getElementById('cuerpoTablaPendientes');
+            const cuerpoTablaEnProceso = document.getElementById('cuerpoTablaEnProceso');
+            const mensajePendientes = document.getElementById('mensajePendientes');
+            if (!cuerpoTablaPendientes || !cuerpoTablaEnProceso || !mensajePendientes) {
+                console.error("Elementos del DOM no encontrados");
+                return;
+            }
+            cuerpoTablaPendientes.innerHTML = '';
+            cuerpoTablaEnProceso.innerHTML = '';
+            const pendientes = [], enProceso = [];
+            reportesPendientesMap.forEach((reporteData, claveUnica) => {
+                const fila = document.createElement('tr');
+                fila.setAttribute('data-clave', claveUnica);
+                fila.setAttribute('data-id', reporteData.id);
+                fila.innerHTML = generarFilaHTML(reporteData, claveUnica);
+                fila.onclick = detenerSirena;
+                if (reporteData.estado === 'pendiente') pendientes.push({ fila, id: reporteData.id, fechaCreado: reporteData.fechaCreado });
+                else if (reporteData.estado === 'en proceso') enProceso.push({ fila, id: reporteData.id, fechaCreado: reporteData.fechaCreado });
+            });
+            pendientes.sort((a, b) => (b.fechaCreado ? new Date(b.fechaCreado).getTime() : 0) - (a.fechaCreado ? new Date(a.fechaCreado).getTime() : 0)).forEach(({ fila }) => cuerpoTablaPendientes.appendChild(fila));
+            enProceso.sort((a, b) => (b.fechaCreado ? new Date(b.fechaCreado).getTime() : 0) - (a.fechaCreado ? new Date(a.fechaCreado).getTime() : 0)).forEach(({ fila }) => cuerpoTablaEnProceso.appendChild(fila));
+            const pendientesCount = cuerpoTablaPendientes.children.length;
+            const enProcesoCount = cuerpoTablaEnProceso.children.length;
+            if (pendientesCount === 0 && enProcesoCount === 0) {
+                mensajePendientes.textContent = "No hay reportes pendientes ni en proceso.";
+                mensajePendientes.classList.remove('error', 'exito');
+            } else mensajePendientes.textContent = "";
+        }
+
+    /**
+     * Verifica autenticación y, si procede, inicializa datos y listeners
+     * necesarios para operar la bandeja del operario.
+     */
+        auth.onAuthStateChanged(async user => {
+            if (!user) {
+                console.log("Usuario no autenticado, redirigiendo a login...");
+                window.location.href = 'index.html';
+            } else {
+                // 🔍 VERIFICAR PSEUDO-SESIÓN DE LA PESTAÑA
+                const roleSessionId = sessionStorage.getItem('roleSessionId');
+                const sessionRole = sessionStorage.getItem('userRole');
+                const loginTimestamp = sessionStorage.getItem('loginTimestamp');
+                
+                // 📊 Verificar coherencia con última acción global
+                const lastLoginType = localStorage.getItem('lastLoginType');
+                const lastLoginTime = localStorage.getItem('lastLoginTime');
+                
+                // Si no hay sessionId O si esta pestaña no coincide con el último login válido
+                if (!roleSessionId || !roleSessionId.startsWith('operario_') || sessionRole !== 'operador') {
+                    // Verificar si el último login global fue de operario y es reciente (menos de 5 segundos)
+                    const timeDiff = Date.now() - parseInt(lastLoginTime || '0');
+                    
+                    if (lastLoginType === 'operario' && timeDiff < 5000) {
+                        console.log('🔄 Re-estableciendo sesión operario basada en último login válido...');
+                        // Re-establecer sesión válida
+                        const operarioSessionId = 'operario_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9);
+                        sessionStorage.setItem('roleSessionId', operarioSessionId);
+                        sessionStorage.setItem('userRole', 'operador');
+                        sessionStorage.setItem('loginTimestamp', Date.now().toString());
+                    } else {
+                        console.log('❌ Acceso denegado: Esta pestaña no fue iniciada como operario');
+                        console.log('SessionId:', roleSessionId, 'Role:', sessionRole);
+                        console.log('🔄 Redirigiendo a login de operario sin cerrar sesión Firebase...');
+                        window.location.href = "index.html";
+                        return;
+                    }
+                }
+                
+                console.log('✅ Pseudo-sesión de operario válida:', roleSessionId);
+                console.log("Usuario autenticado:", user.uid);
+                console.log("Email del usuario:", user.email);
+                
+                // 🔍 VERIFICAR ROL DE OPERARIO
+                try {
+                    const snapshot = await database.ref('operarios/' + user.uid).once('value');
+                    const operario = snapshot.val();
+                    
+                    if (!operario) {
+                        console.error("❌ Usuario no encontrado en la base de datos");
+                        auth.signOut().then(() => {
+                            alert('Usuario no encontrado. Contacta al administrador.');
+                            window.location.href = "index.html";
+                        });
+                        return;
+                    }
+
+                    if (operario.estado === 'Inactivo') {
+                        console.error("❌ Cuenta desactivada");
+                        auth.signOut().then(() => {
+                            alert('Tu cuenta está desactivada. Contacta al administrador.');
+                            window.location.href = "index.html";
+                        });
+                        return;
+                    }
+
+                    // Verificar si es administrador y redirigir al panel admin
+                    const roles = operario.roles;
+                    const esAdmin = (Array.isArray(roles) && roles.includes('administrador')) || roles === 'administrador';
+                    
+                    if (esAdmin) {
+                        console.log("✅ Usuario administrador detectado, redirigiendo al panel admin...");
+                        window.location.href = "inicio_admin.html";
+                        return;
+                    }
+
+                    // Verificar que sea operario
+                    const esOperario = (Array.isArray(roles) && roles.includes('operador')) || roles === 'operador';
+                    
+                    if (!esOperario) {
+                        console.error("❌ Usuario sin permisos de operario");
+                        auth.signOut().then(() => {
+                            alert('Acceso denegado. No tienes permisos de operario.');
+                            window.location.href = "index.html";
+                        });
+                        return;
+                    }
+
+                    console.log("✅ Usuario operario verificado correctamente:", user.uid);
+                    
+                    // 🔗 CONFIGURAR PRESENCIA DEL OPERARIO
+                    console.log('🔗 Configurando presencia para operario:', user.uid);
+                    const userRef = database.ref('operarios/' + user.uid);
+                    
+                    try {
+                        // 1. Marcar inmediatamente como conectado
+                        await userRef.update({ 
+                            connected: true, 
+                            sessionStart: Date.now()
+                        });
+                        console.log('✅ Presencia marcada como conectada');
+                        
+                        // 2. Configurar desconexión automática
+                        await userRef.onDisconnect().update({ 
+                            connected: false, 
+                            lastSeen: firebase.database.ServerValue.TIMESTAMP 
+                        });
+                        console.log('🔌 onDisconnect configurado');
+                        
+                        // 3. Verificar que se guardó correctamente
+                        setTimeout(async () => {
+                            try {
+                                const snapshot = await userRef.once('value');
+                                const data = snapshot.val();
+                                console.log('📊 Estado actual del operario:', data);
+                                if (data && data.connected) {
+                                    console.log('✅ Presencia confirmada en Firebase');
+                                } else {
+                                    console.log('⚠️ Presencia no confirmada, reintentando...');
+                                    await userRef.update({ connected: true, sessionStart: Date.now() });
+                                }
+                            } catch (err) {
+                                console.error('❌ Error verificando presencia:', err);
+                            }
+                        }, 1000);
+                        
+                    } catch (err) {
+                        console.error('❌ Error configurando presencia:', err);
+                    }
+                    
+                    // Continuar con la inicialización normal
+                    await inicializarUnidades();
+                    await cargarUnidadesDesdeFirebase();
+                    configurarListenersReportes();
+                    cargarSeccion('reportesPendientes');
+                    ordenarTabla(document.getElementById('cuerpoTablaPendientes'));
+                    ordenarTabla(document.getElementById('cuerpoTablaEnProceso'));
+
+                    const sistemaIniciado = localStorage.getItem('sistemaIniciado_' + user.uid);
+                    const iniciarSistemaBtn = document.getElementById('iniciarSistemaBtn');
+                    if (!sistemaIniciado && iniciarSistemaBtn) iniciarSistemaBtn.style.display = 'block';
+                    else if (iniciarSistemaBtn) {
+                        iniciarSistemaBtn.style.display = 'none';
+                        const mensajeAudio = document.getElementById('mensajeAudio');
+                        if (mensajeAudio) {
+                            mensajeAudio.textContent = "Sistema ya iniciado previamente. Haz clic en 'Iniciar Sistema' para habilitar la sirena si no está habilitada.";
+                            mensajeAudio.classList.remove('error');
+                            mensajeAudio.classList.add('exito');
+                        }
+                    }
+                } catch (error) {
+                    console.error("Error al verificar permisos:", error);
+                    auth.signOut().then(() => {
+                        alert('Error al verificar permisos. Intenta de nuevo.');
+                        window.location.href = "index.html";
+                    });
+                }
+            }
+        });
+
+    /** Marca el sistema como iniciado para el usuario y desbloquea audio. */
+        function iniciarSistema() {
+            const user = auth.currentUser;
+            if (user) {
+                localStorage.setItem('sistemaIniciado_' + user.uid, 'true');
+                desbloquearAudio();
+                const iniciarSistemaBtn = document.getElementById('iniciarSistemaBtn');
+                if (iniciarSistemaBtn) iniciarSistemaBtn.style.display = 'none';
+                const mensajeAudio = document.getElementById('mensajeAudio');
+                if (mensajeAudio) mensajeAudio.textContent = "";
+            }
+        }
+
+    /** Cambia la sección visible y dispara recargas de datos según el destino. */
+        function cargarSeccion(seccionId) {
+            document.querySelectorAll('section').forEach(section => section.classList.remove('active'));
+            const seccion = document.getElementById(seccionId);
+            if (seccion) seccion.classList.add('active');
+            if (seccionId === 'reportesPendientes') cargarReportesPendientes();
+            else if (seccionId === 'reportesAtendidos') cargarReportesAtendidos();
+            else if (seccionId === 'unidadesDisponibles') cargarUnidadesDisponibles();
+        }
+
+    /** Alterna entre modo claro/oscuro y actualiza icono/texto del botón. */
+        function toggleTheme() {
+            const body = document.body;
+            const themeButtonIcon = document.querySelector('.theme-toggle i');
+            const themeButtonText = document.querySelector('.theme-toggle span');
+            body.classList.toggle('dark-mode');
+            if (body.classList.contains('dark-mode')) {
+                themeButtonIcon.classList.remove('fa-moon');
+                themeButtonIcon.classList.add('fa-sun');
+                themeButtonText.textContent = 'Modo Claro';
+            } else {
+                themeButtonIcon.classList.remove('fa-sun');
+                themeButtonIcon.classList.add('fa-moon');
+                themeButtonText.textContent = 'Modo Oscuro';
+            }
+        }
+
+    /** Actualiza el flag 'unidadConPolicia' del reporte en base de datos. */
+        async function actualizarUnidadConPolicia(reporteId, categoria, unidadConPolicia) {
+            const mensajePendientes = document.getElementById('mensajePendientes');
+            const user = auth.currentUser;
+            if (!user) {
+                console.error("Usuario no autenticado");
+                if (mensajePendientes) {
+                    mensajePendientes.textContent = "Error: No estás autenticado.";
+                    mensajePendientes.classList.remove('exito');
+                    mensajePendientes.classList.add('error');
+                }
+                return;
+            }
+            try {
+                await database.ref(`${categoria}/${reporteId}`).update({ unidadConPolicia });
+                console.log(`Reporte ${reporteId} actualizado: unidadConPolicia=${unidadConPolicia}`);
+                if (mensajePendientes) {
+                    mensajePendientes.textContent = "Estado de unidad con policía actualizado con éxito.";
+                    mensajePendientes.classList.remove('error');
+                    mensajePendientes.classList.add('exito');
+                }
+            } catch (error) {
+                console.error("Error al actualizar unidad con policía:", error);
+                if (mensajePendientes) {
+                    mensajePendientes.textContent = "Error: " + error.message;
+                    mensajePendientes.classList.remove('exito');
+                    mensajePendientes.classList.add('error');
+                }
+            }
+        }
+
+    /** Persiste 'nombreConductor' para el reporte indicado. */
+        async function actualizarNombreConductor(reporteId, categoria, nombreConductor) {
+            const mensajePendientes = document.getElementById('mensajePendientes');
+            const user = auth.currentUser;
+            if (!user) {
+                console.error("Usuario no autenticado");
+                if (mensajePendientes) {
+                    mensajePendientes.textContent = "Error: No estás autenticado.";
+                    mensajePendientes.classList.remove('exito');
+                    mensajePendientes.classList.add('error');
+                }
+                return;
+            }
+            try {
+                await database.ref(`${categoria}/${reporteId}`).update({ nombreConductor: nombreConductor.trim() });
+                console.log(`Reporte ${reporteId} actualizado: nombreConductor=${nombreConductor}`);
+                if (mensajePendientes) {
+                    mensajePendientes.textContent = "Nombre del conductor actualizado con éxito.";
+                    mensajePendientes.classList.remove('error');
+                    mensajePendientes.classList.add('exito');
+                }
+            } catch (error) {
+                console.error("Error al actualizar nombre del conductor:", error);
+                if (mensajePendientes) {
+                    mensajePendientes.textContent = "Error: " + error.message;
+                    mensajePendientes.classList.remove('exito');
+                    mensajePendientes.classList.add('error');
+                }
+            }
+        }
+
+    /** Persiste 'comentario' libre para el reporte indicado. */
+        async function actualizarComentario(reporteId, categoria, comentario) {
+            const mensajePendientes = document.getElementById('mensajePendientes');
+            const user = auth.currentUser;
+            if (!user) {
+                console.error("Usuario no autenticado");
+                if (mensajePendientes) {
+                    mensajePendientes.textContent = "Error: No estás autenticado.";
+                    mensajePendientes.classList.remove('exito');
+                    mensajePendientes.classList.add('error');
+                }
+                return;
+            }
+            try {
+                await database.ref(`${categoria}/${reporteId}`).update({ comentario: comentario.trim() });
+                console.log(`Reporte ${reporteId} actualizado: comentario=${comentario}`);
+                if (mensajePendientes) {
+                    mensajePendientes.textContent = "Comentario actualizado con éxito.";
+                    mensajePendientes.classList.remove('error');
+                    mensajePendientes.classList.add('exito');
+                }
+            } catch (error) {
+                console.error("Error al actualizar comentario:", error);
+                if (mensajePendientes) {
+                    mensajePendientes.textContent = "Error: " + error.message;
+                    mensajePendientes.classList.remove('exito');
+                    mensajePendientes.classList.add('error');
+                }
+            }
+        }
+
+    /**
+     * Carga y compone el listado de reportes en estado 'atendido' (histórico consultivo),
+     * resolviendo nombres de operarios y normalizando campos de presentación.
+     */
+        async function cargarReportesAtendidos() {
+            const cuerpoTablaAtendidos = document.getElementById('cuerpoTablaAtendidos');
+            const mensajeAtendidos = document.getElementById('mensajeAtendidos');
+            if (!cuerpoTablaAtendidos || !mensajeAtendidos) {
+                console.error("Elementos del DOM no encontrados: cuerpoTablaAtendidos o mensajeAtendidos no están presentes en el HTML.");
+                return;
+            }
+            cuerpoTablaAtendidos.innerHTML = '';
+            const categorias = ['Agresiones', 'Delitos', 'Ruidos'];
+            let reportesAtendidos = [];
+            try {
+                const resultados = await Promise.all(categorias.map(categoria =>
+                    database.ref(categoria).once('value').then(snapshot => {
+                        const reportes = [];
+                        snapshot.forEach(childSnapshot => {
+                            const reporte = childSnapshot.val();
+                            const reporteId = childSnapshot.key;
+                            if (!reporte || !reporte.tipo || !reporte.ubicacion) {
+                                console.log(`Reporte ignorado en ${categoria}/${reporteId}:`, reporte);
+                                return;
+                            }
+                            if (reporte.estado === 'atendido') {
+                                const fechaConvertida = convertirFecha(reporte.fecha);
+                                const horaConvertida = convertirHora(reporte.hora);
+                                reportes.push({
+                                    id: reporteId,
+                                    categoria,
+                                    ...reporte,
+                                    fecha: fechaConvertida,
+                                    hora: horaConvertida,
+                                    unidadConPolicia: reporte.unidadConPolicia || false,
+                                    nombreConductor: reporte.nombreConductor || '',
+                                    comentario: reporte.comentario || ''
+                                });
+                            }
+                        });
+                        return reportes;
+                    }).catch(error => {
+                        console.error(`Error al consultar la categoría ${categoria}:`, error);
+                        return [];
+                    })
+                ));
+                reportesAtendidos = resultados.flat();
+                console.log("Reportes atendidos combinados:", reportesAtendidos);
+                if (reportesAtendidos.length === 0) {
+                    mensajeAtendidos.textContent = "No hay reportes atendidos.";
+                    mensajeAtendidos.classList.remove('error', 'exito');
+                    return;
+                }
+                for (const reporte of reportesAtendidos) {
+                    if (!reporte.atendidoPor) {
+                        console.warn(`Reporte ${reporte.categoria}/${reporte.id} no tiene atendidoPor definido.`);
+                        reporte.nombreOperario = 'Desconocido';
+                        continue;
+                    }
+                    try {
+                        const nombreOperario = await obtenerNombreOperario(reporte.atendidoPor);
+                        reporte.nombreOperario = nombreOperario;
+                    } catch (error) {
+                        console.error(`Error al obtener nombre del operario para el reporte ${reporte.categoria}/${reporte.id}:`, error);
+                        reporte.nombreOperario = 'Desconocido';
+                    }
+                }
+                reportesAtendidos.sort((a, b) => b.id.localeCompare(a.id));
+                reportesAtendidos.forEach(reporte => {
+                    const unidadAsignada = unidadesDisponibles.find(u => u.id === reporte.unidadAsignada)?.nombre || 'No asignada';
+                    const unidadConPoliciaTexto = reporte.unidadConPolicia ? 'Sí' : 'No';
+                    const conductor = reporte.nombreConductor || 'No especificado';
+                    const comentario = reporte.comentario || 'Sin comentarios';
+                    const fila = document.createElement('tr');
+                    fila.innerHTML = `
+                    <td>${reporte.fecha || 'No disponible'}</td>
+                    <td>${reporte.hora || 'No disponible'}</td>
+                    <td>${reporte.tipo || 'No disponible'}</td>
+                    <td>${reporte.ubicacion || 'No disponible'}</td>
+                    <td>${reporte.nombre || 'Anónimo'}</td>
+                    <td>${reporte.telefono || 'No disponible'}</td>
+                    <td>${unidadAsignada}</td>
+                    <td>${reporte.nombreOperario || 'Desconocido'}</td>
+                    <td>${unidadConPoliciaTexto}</td>
+                    <td>${conductor}</td>
+                    <td>${comentario}</td>
+                `;
+                    cuerpoTablaAtendidos.appendChild(fila);
+                });
+            } catch (error) {
+                console.error("Error general al cargar reportes atendidos:", error);
+                mensajeAtendidos.textContent = "Error al cargar reportes: " + error.message;
+                mensajeAtendidos.classList.remove('exito');
+                mensajeAtendidos.classList.add('error');
+            }
+        }
+
+    /** Aplica filtro de texto libre local sobre el histórico de atendidos. */
+        async function filtrarReportesAtendidos() {
+            const filtro = document.getElementById('filtroInput').value.toLowerCase().trim();
+            const cuerpoTablaAtendidos = document.getElementById('cuerpoTablaAtendidos');
+            const mensajeAtendidos = document.getElementById('mensajeAtendidos');
+            if (!cuerpoTablaAtendidos || !mensajeAtendidos) {
+                console.error("Elementos del DOM no encontrados");
+                return;
+            }
+            const categorias = ['Agresiones', 'Delitos', 'Ruidos'];
+            let reportesAtendidos = [];
+            try {
+                const resultados = await Promise.all(categorias.map(categoria =>
+                    database.ref(categoria).once('value').then(snapshot => {
+                        const reportes = [];
+                        snapshot.forEach(childSnapshot => {
+                            const reporte = childSnapshot.val();
+                            const reporteId = childSnapshot.key;
+                            if (!reporte || !reporte.tipo || !reporte.ubicacion) {
+                                console.log(`Reporte ignorado en ${categoria}/${reporteId}:`, reporte);
+                                return;
+                            }
+                            if (reporte.estado === 'atendido') {
+                                const fechaConvertida = convertirFecha(reporte.fecha);
+                                const horaConvertida = convertirHora(reporte.hora);
+                                reportes.push({
+                                    id: reporteId,
+                                    categoria,
+                                    ...reporte,
+                                    fecha: fechaConvertida,
+                                    hora: horaConvertida,
+                                    unidadConPolicia: reporte.unidadConPolicia || false,
+                                    nombreConductor: reporte.nombreConductor || '',
+                                    comentario: reporte.comentario || ''
+                                });
+                            }
+                        });
+                        return reportes;
+                    }).catch(error => {
+                        console.error(`Error al consultar la categoría ${categoria}:`, error);
+                        return [];
+                    })
+                ));
+                reportesAtendidos = resultados.flat();
+                console.log("Reportes atendidos combinados:", reportesAtendidos);
+
+                if (reportesAtendidos.length === 0) {
+                    mensajeAtendidos.textContent = "No hay reportes atendidos.";
+                    mensajeAtendidos.classList.remove('error', 'exito');
+                    cuerpoTablaAtendidos.innerHTML = '';
+                    return;
+                }
+
+                for (const reporte of reportesAtendidos) {
+                    if (!reporte.atendidoPor) {
+                        console.warn(`Reporte ${reporte.categoria}/${reporte.id} no tiene atendidoPor definido.`);
+                        reporte.nombreOperario = 'Desconocido';
+                        continue;
+                    }
+                    try {
+                        const nombreOperario = await obtenerNombreOperario(reporte.atendidoPor);
+                        reporte.nombreOperario = nombreOperario;
+                    } catch (error) {
+                        console.error(`Error al obtener nombre del operario para el reporte ${reporte.categoria}/${reporte.id}:`, error);
+                        reporte.nombreOperario = 'Desconocido';
+                    }
+                }
+
+                const reportesFiltrados = reportesAtendidos.filter(reporte => {
+                    const unidadAsignada = unidadesDisponibles.find(u => u.id === reporte.unidadAsignada)?.nombre || 'No asignada';
+                    const unidadConPoliciaTexto = reporte.unidadConPolicia ? 'Sí' : 'No';
+                    const conductor = reporte.nombreConductor || 'No especificado';
+                    const comentario = reporte.comentario || 'Sin comentarios';
+                    return [
+                        reporte.fecha, reporte.hora, reporte.tipo, reporte.ubicacion,
+                        reporte.nombre, reporte.telefono, unidadAsignada,
+                        reporte.nombreOperario, unidadConPoliciaTexto, conductor, comentario
+                    ].some(field => (field || 'No disponible').toLowerCase().includes(filtro));
+                });
+
+                cuerpoTablaAtendidos.innerHTML = '';
+
+                if (reportesFiltrados.length === 0) {
+                    return;
+                }
+
+                reportesFiltrados.sort((a, b) => b.id.localeCompare(a.id)).forEach(reporte => {
+                    const unidadAsignada = unidadesDisponibles.find(u => u.id === reporte.unidadAsignada)?.nombre || 'No asignada';
+                    const unidadConPoliciaTexto = reporte.unidadConPolicia ? 'Sí' : 'No';
+                    const conductor = reporte.nombreConductor || 'No especificado';
+                    const comentario = reporte.comentario || 'Sin comentarios';
+                    const fila = document.createElement('tr');
+                    fila.innerHTML = `
+                    <td>${reporte.fecha || 'No disponible'}</td>
+                    <td>${reporte.hora || 'No disponible'}</td>
+                    <td>${reporte.tipo || 'No disponible'}</td>
+                    <td>${reporte.ubicacion || 'No disponible'}</td>
+                    <td>${reporte.nombre || 'Anónimo'}</td>
+                    <td>${reporte.telefono || 'No disponible'}</td>
+                    <td>${unidadAsignada}</td>
+                    <td>${reporte.nombreOperario || 'Desconocido'}</td>
+                    <td>${unidadConPoliciaTexto}</td>
+                    <td>${conductor}</td>
+                    <td>${comentario}</td>
+                `;
+                    cuerpoTablaAtendidos.appendChild(fila);
+                });
+
+                mensajeAtendidos.textContent = '';
+                mensajeAtendidos.classList.remove('error', 'exito');
+            } catch (error) {
+                console.error("Error general al filtrar reportes atendidos:", error);
+                mensajeAtendidos.textContent = "Error al filtrar reportes: " + error.message;
+                mensajeAtendidos.classList.remove('exito');
+                mensajeAtendidos.classList.add('error');
+                cuerpoTablaAtendidos.innerHTML = '';
+            }
+        }
+
+    /** Renderiza listado de unidades con filtro de texto opcional. */
+        function cargarUnidadesDisponibles(filtro = '') {
+            const listaUnidades = document.getElementById('listaUnidades');
+            const mensajeUnidades = document.getElementById('mensajeUnidades');
+            if (!listaUnidades || !mensajeUnidades) {
+                console.error("Elementos del DOM no encontrados");
+                return;
+            }
+            listaUnidades.innerHTML = '';
+
+            // Filtrar unidades según el texto de búsqueda
+            const unidadesFiltradas = filtro
+                ? unidadesDisponibles.filter(unidad =>
+                    unidad.nombre.toLowerCase().includes(filtro.toLowerCase()) ||
+                    unidad.id.toLowerCase().includes(filtro.toLowerCase()) ||
+                    unidad.estado.toLowerCase().includes(filtro.toLowerCase())
+                )
+                : unidadesDisponibles;
+
+            if (unidadesFiltradas.length === 0) {
+                mensajeUnidades.textContent = filtro
+                    ? "No se encontraron unidades que coincidan con el filtro."
+                    : "No hay unidades disponibles.";
+                mensajeUnidades.classList.remove('error', 'exito');
+                return;
+            }
+
+            const estados = ['Operativa', 'En el taller', 'En mantenimiento', 'Fuera de servicio'];
+            unidadesFiltradas.forEach(unidad => {
+                const unidadDiv = document.createElement('div');
+                unidadDiv.classList.add('unidad-item');
+                unidadDiv.innerHTML = `
+            <div><p><strong>${unidad.nombre}</strong></p><p>ID: ${unidad.id}</p></div>
+            <select onchange="actualizarEstadoUnidad('${unidad.id}', this.value)">
+                ${estados.map(estado => `<option value="${estado}" ${unidad.estado === estado ? 'selected' : ''}>${estado}</option>`).join('')}
+            </select>
+        `;
+                listaUnidades.appendChild(unidadDiv);
+            });
+            mensajeUnidades.textContent = "";
+        }
+
+    /** Lee el texto de filtro y repinta el listado de unidades. */
+        function filtrarUnidades() {
+            const filtro = document.getElementById('filtroUnidadesInput').value.trim();
+            cargarUnidadesDisponibles(filtro);
+        }
+
+    /**
+     * Asigna una unidad al reporte (persiste en DB) y refresca las filas para
+     * respetar los bloqueos de unidades en proceso.
+     */
+        async function asignarUnidad(reporteId, categoria, unidadId) {
+            const mensajePendientes = document.getElementById('mensajePendientes');
+            if (!unidadId) {
+                if (mensajePendientes) {
+                    mensajePendientes.textContent = "Por favor, selecciona una unidad.";
+                    mensajePendientes.classList.remove('exito');
+                    mensajePendientes.classList.add('error');
+                }
+                return;
+            }
+            const user = auth.currentUser;
+            if (!user) {
+                console.error("Usuario no autenticado");
+                if (mensajePendientes) {
+                    mensajePendientes.textContent = "Error: No estás autenticado.";
+                    mensajePendientes.classList.remove('exito');
+                    mensajePendientes.classList.add('error');
+                }
+                return;
+            }
+            try {
+                const claveUnica = `${categoria}/${reporteId}`;
+                const reporte = reportesPendientesMap.get(claveUnica);
+                const unidadAnterior = reporte ? reporte.unidadAsignada : null;
+
+                await database.ref(`${categoria}/${reporteId}`).update({ unidadAsignada: unidadId, asignadoPor: user.uid });
+                console.log(`Unidad ${unidadId} asignada al reporte ${reporteId}`);
+
+                if (reporte && reporte.estado === 'en proceso') {
+                    if (unidadAnterior) {
+                        unidadesAsignadasEnProceso.delete(unidadAnterior);
+                    }
+                    unidadesAsignadasEnProceso.add(unidadId);
+                }
+
+                if (mensajePendientes) {
+                    mensajePendientes.textContent = "Unidad asignada con éxito.";
+                    mensajePendientes.classList.remove('error');
+                    mensajePendientes.classList.add('exito');
+                }
+
+                const cuerpoTablaPendientes = document.getElementById('cuerpoTablaPendientes');
+                Array.from(cuerpoTablaPendientes.children).forEach(fila => {
+                    const claveFila = fila.getAttribute('data-clave');
+                    const reporteFila = reportesPendientesMap.get(claveFila);
+                    if (reporteFila) {
+                        fila.innerHTML = generarFilaHTML(reporteFila, claveFila);
+                        fila.onclick = detenerSirena;
+                    }
+                });
+            } catch (error) {
+                console.error("Error al asignar unidad:", error);
+                if (mensajePendientes) {
+                    mensajePendientes.textContent = "Error: " + error.message;
+                    mensajePendientes.classList.remove('exito');
+                    mensajePendientes.classList.add('error');
+                }
+            }
+        }
+
+    /**
+     * Alterna el estado del reporte: pendiente -> en proceso -> atendido.
+     * En 'atendido' registra 'atendidoPor' y actualiza un contador por operario.
+     */
+        async function atenderReporte(reporteId, categoria) {
+            const mensajePendientes = document.getElementById('mensajePendientes');
+            const user = auth.currentUser;
+            if (!user) {
+                // ...manejo de error...
+                return;
+            }
+            try {
+                const claveUnica = `${categoria}/${reporteId}`;
+                const reporte = reportesPendientesMap.get(claveUnica);
+                const estadoActual = reporte ? reporte.estado : 'pendiente';
+                let nuevoEstado, mensaje;
+                if (estadoActual === 'pendiente') {
+                    nuevoEstado = 'en proceso';
+                    mensaje = "Reporte marcado como 'En Proceso' con éxito.";
+                } else if (estadoActual === 'en proceso') {
+                    nuevoEstado = 'atendido';
+                    mensaje = "Reporte marcado como 'Atendido' con éxito.";
+                } else return;
+                const updates = { estado: nuevoEstado };
+                if (nuevoEstado === 'atendido') {
+                    updates.atendidoPor = user.uid;
+                    updates.fechaAtendido = new Date().toISOString();
+                }
+                await database.ref(`${categoria}/${reporteId}`).update(updates);
+                if (nuevoEstado === 'atendido') {
+                    try {
+                        await database.ref('operarios/' + user.uid).transaction(operario => {
+                            if (operario) operario.reportesAtendidos = (operario.reportesAtendidos || 0) + 1;
+                            return operario;
+                        });
+                    } catch (error) {
+                        console.warn("No se pudo actualizar el contador de reportes atendidos:", error);
+                    }
+                }
+                if (mensajePendientes) {
+                    mensajePendientes.textContent = mensaje;
+                    mensajePendientes.classList.remove('error');
+                    mensajePendientes.classList.add('exito');
+                }
+            } catch (error) {
+                console.error("Error al atender reporte:", error);
+                if (mensajePendientes) {
+                    mensajePendientes.textContent = "Error: " + error.message;
+                    mensajePendientes.classList.remove('exito');
+                    mensajePendientes.classList.add('error');
+                }
+            }
+        }
+
+    /** Actualiza el estado visible de una unidad (Operativa/Mantenimiento/etc.). */
+    async function actualizarEstadoUnidad(unidadId, nuevoEstado) {
+            const mensajeUnidades = document.getElementById('mensajeUnidades');
+            try {
+                await database.ref('unidades/' + unidadId).update({ estado: nuevoEstado });
+                if (mensajeUnidades) {
+                    mensajeUnidades.textContent = "Estado de la unidad actualizado correctamente.";
+                    mensajeUnidades.classList.remove('error');
+                    mensajeUnidades.classList.add('exito');
+                }
+            } catch (error) {
+                if (mensajeUnidades) {
+                    mensajeUnidades.textContent = "Error al actualizar el estado: " + error.message;
+                    mensajeUnidades.classList.remove('exito');
+                    mensajeUnidades.classList.add('error');
+                }
+            }
+        }
+
+    /** Abre el modal de confirmación de cierre de sesión. */
+        function cerrarSesion() {
+            document.getElementById('confirmLogoutModal').style.display = 'flex';
+        }
+
+    /** Maneja la confirmación de cierre: limpia estado local, desuscribe listeners y cierra sesión. */
+    document.getElementById('confirmLogoutBtn').onclick = async function () {
+            document.getElementById('confirmLogoutModal').style.display = 'none';
+            try {
+                const user = auth.currentUser;
+                if (user) {
+                    localStorage.removeItem('sistemaIniciado_' + user.uid);
+                    try { sessionStorage.removeItem('sesionContada_' + user.uid); } catch (_) {}
+                    // Actualizar presencia y duración última sesión
+                    try {
+                        const refOp = database.ref('operarios/' + user.uid);
+                        const snap = await refOp.once('value');
+                        const val = snap.val() || {};
+                        const start = typeof val.sessionStart === 'number' ? val.sessionStart : null;
+                        const now = Date.now();
+                        const updates = { connected: false, lastSeen: firebase.database.ServerValue.TIMESTAMP };
+                        if (start) {
+                            const dur = Math.max(0, now - start);
+                            updates.lastSessionDurationMs = dur;
+                        }
+                        await refOp.update(updates);
+                    } catch (e) { console.warn('No se pudo guardar estado de presencia al cerrar sesión:', e); }
+                    desactivarListenersOperario();
+                }
+                await auth.signOut();
+                window.location.href = 'index.html';
+            } catch (error) {
+                alert("Error al cerrar sesión. Por favor, intenta de nuevo.");
+            }
+        };
+
+    /** Cierra el modal de confirmación sin cerrar sesión. */
+    document.getElementById('cancelLogoutBtn').onclick = function () {
+            document.getElementById('confirmLogoutModal').style.display = 'none';
+        };
+
+    /** Desuscribe listeners de unidades al salir para evitar fugas de memoria. */
+        function desactivarListenersOperario() {
+            const ref = database.ref('unidades');
+            ref.off('child_added');
+            ref.off('child_changed');
+            ref.off('child_removed');
+            console.log("Listeners de unidades desactivados (Operario).");
+        }
+    </script>
+</body>
+
+</html>
